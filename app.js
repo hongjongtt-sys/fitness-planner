@@ -88,6 +88,30 @@ const EX = [
   E('figure4','누워 엉덩이 늘리기','sec',30,30,0,true,'supine',['누워서 한 발목을 반대 무릎 위에','아래 다리를 가슴 쪽으로 당겨요','엉덩이 바깥이 늘어나요'],'머리와 어깨는 바닥에','누워서 이상근 스트레칭'),
   E('calfst','종아리 늘리기','sec',30,30,0,true,'lunge',['벽을 짚고 한 발을 뒤로','뒷발 뒤꿈치를 바닥에 붙여요','앞무릎을 굽혀요'],'뒷발 끝이 앞을 보게','종아리 스트레칭'),
   E('roller','폼롤러 허벅지·등 풀기','sec',60,60,0,false,'prone',['폼롤러 위에 허벅지나 등을 올려요','천천히 앞뒤로 굴려요','아픈 곳에서 몇 초 멈춤'],'뼈와 허리 위는 굴리지 않기','폼롤러 사용법'),
+  // --- 도구 동작 (내 정보에서 가진 도구를 켜면 나옴, 던지기·쿵 소리 동작은 뺌) ---
+  // 스텝박스
+  E('boxsquat','박스 스쿼트','reps',10,20,2,false,'squat',['스텝박스를 뒤에 두고 서요','엉덩이가 박스에 살짝 닿을 때까지 앉아요','뒤꿈치로 밀며 일어나요'],'털썩 앉지 말고 닿기만','박스 스쿼트'),
+  E('stepup','스텝박스 스텝업','reps',8,15,1,true,'lunge',['박스에 한 발을 완전히 올려요','올린 발 뒤꿈치로 밀며 올라서요','천천히 내려와요'],'아래 발로 차고 오르지 않기','스텝박스 스텝업'),
+  E('stepknee','스텝업 + 무릎 올리기','reps',8,14,1,true,'lunge',['박스에 올라서며','반대 무릎을 배꼽 높이까지 들어요','천천히 내려와요'],'내려올 때 쿵 소리 안 나게','스텝업 니업'),
+  E('latstep','옆으로 스텝업','reps',8,14,1,true,'lunge',['박스 옆에 서서 가까운 발을 올려요','옆으로 올라서요','천천히 내려와요'],'무릎이 안으로 모이지 않게','래터럴 스텝업'),
+  E('slowstep','3초 내려오는 스텝업','reps',6,12,1,true,'lunge',['스텝업으로 올라서요','3초 동안 천천히 내려와요','바닥 발은 살짝만 닿기'],'박스 위 다리로 버텨요','이센트릭 스텝다운'),
+  E('toetap','스텝박스 토탭','sec',40,40,0,false,'stand',['박스 앞에 서요','발끝으로 박스 위를 번갈아 톡톡','팔도 같이 흔들어요'],'발끝으로 가볍게, 쿵 소리 없이','스텝박스 토탭'),
+  // 짐볼
+  E('gbbridge','짐볼 브릿지','reps',10,20,2,false,'bridge',['누워서 종아리를 짐볼 위에 올려요','엉덩이를 들어 일직선','천천히 내려와요'],'공이 흔들리면 팔을 넓게 벌려요','짐볼 브릿지'),
+  E('gbbackext','짐볼 백 익스텐션','reps',10,18,2,false,'prone',['짐볼에 배를 대고 엎드려 발은 벽에','상체를 일직선까지 들어요','천천히 내려와요'],'허리를 꺾을 만큼 많이 들지 않기','짐볼 백 익스텐션'),
+  E('gbcurl','짐볼 햄스트링 컬','reps',8,15,1,false,'bridge',['짐볼 브릿지 자세에서','발뒤꿈치로 공을 엉덩이 쪽으로 당겨요','엉덩이는 든 채로 다시 펴요'],'엉덩이가 내려가지 않게','짐볼 햄스트링 컬'),
+  E('gbcurl1','한 다리 짐볼 컬','reps',6,12,1,true,'bridge',['짐볼 컬 자세에서 한 다리를 들어요','한 발로 공을 당겼다 펴요','다리를 바꿔요'],'골반이 기울지 않게','싱글레그 짐볼 햄스트링 컬'),
+  E('gbcrunch','짐볼 크런치','reps',12,25,2,false,'seated',['짐볼에 허리를 대고 기대요','배를 말듯이 상체를 들어요','천천히 뒤로 젖혀요'],'목을 손으로 당기지 않기','짐볼 크런치'),
+  E('gbplank','짐볼 플랭크','sec',20,50,5,false,'kneeplank',['짐볼 위에 팔꿈치를 올려요','무릎 또는 발끝으로 일직선','공이 굴러가지 않게 버텨요'],'처음엔 무릎을 대고','짐볼 플랭크'),
+  E('gbpass','짐볼 패스','reps',8,16,2,false,'supine',['누워서 짐볼을 손에 들어요','팔다리를 동시에 들어 공을 다리 사이로 넘겨요','다시 손으로 받아요'],'허리를 바닥에 붙인 채','짐볼 패스'),
+  E('gbrollout','짐볼 롤아웃','reps',6,14,1,false,'kneeplank',['무릎 꿇고 팔뚝을 짐볼 위에','공을 앞으로 굴리며 몸을 길게','배 힘으로 돌아와요'],'허리가 처지기 전까지만 굴려요','짐볼 롤아웃'),
+  E('gbstretch','짐볼 등 펴기','sec',45,45,0,false,'supine',['짐볼에 등을 대고 누워요','팔을 머리 위로 벌려 가슴을 열어요','숨을 길게 쉬어요'],'어지러우면 바로 내려와요','짐볼 등 스트레칭'),
+  // 메디신볼
+  E('mbtwist','볼 러시안 트위스트','reps',12,24,2,false,'seated',['앉아서 볼을 가슴 앞에 들어요','상체를 살짝 뒤로 기울여요','좌우로 볼을 옮겨요'],'팔만 말고 몸통을 돌려요','메디신볼 러시안 트위스트'),
+  E('mbchop','볼 우드찹','reps',8,15,1,true,'stand',['볼을 한쪽 어깨 위로 들어요','반대쪽 무릎 아래로 대각선으로 내려요','다시 올려요'],'바닥에 내리치지 않기(소음)','메디신볼 우드찹'),
+  E('mbtwistup','발 들고 볼 트위스트','reps',12,24,2,false,'seated',['볼 트위스트 자세에서 발을 들어요','좌우로 볼을 옮겨요','발은 바닥에 닿지 않게'],'허리가 둥글게 말리면 발 내려요','메디신볼 트위스트 발 들고'),
+  E('mbvup','볼 V업','reps',6,14,1,false,'supine',['누워서 볼을 머리 위로 들어요','팔다리를 동시에 들어 볼을 발끝에 대요','천천히 내려와요'],'무릎을 굽혀도 돼요','메디신볼 V업'),
+  E('mbthruster','볼 쓰러스터','sec',40,40,0,false,'squat',['볼을 가슴 앞에 들고 스쿼트','일어나며 볼을 머리 위로 쭉','반복'],'던지지 않기(소음)','메디신볼 쓰러스터'),
 ];
 const EX_MAP = Object.fromEntries(EX.map(e => [e.id, e]));
 
@@ -103,6 +127,17 @@ const TRACKS = {
   back:     { n:'등·자세',      part:'등 윗부분·자세', steps:['superman','ytw','snowangel','swimmer'], start:0 },
   core:     { n:'버티기',       part:'코어',      steps:['deadbug','kneeplank','plank','shouldertap','sideplank','hollow','slowclimber'], start:1 },
   abs:      { n:'복부',         part:'배·옆구리', steps:['crunch','legraise','bicycle','twist','vup'], start:0 },
+  // 도구 단계표: 켜면 아래 GEAR 표대로 맨몸 동작 대신 들어감
+  step:     { n:'스텝박스',     part:'허벅지·엉덩이', gear:'stepbox', steps:['stepup','stepknee','latstep','slowstep'], start:0 },
+  gbleg:    { n:'짐볼 뒷다리',  part:'엉덩이·햄스트링', gear:'gymball', steps:['gbbridge','gbbackext','gbcurl','gbcurl1'], start:0 },
+  gbcore:   { n:'짐볼 코어',    part:'배', gear:'gymball', steps:['gbcrunch','gbplank','gbpass','gbrollout'], start:0 },
+  mbcore:   { n:'메디신볼 코어', part:'배·옆구리', gear:'medball', steps:['mbtwist','mbchop','mbtwistup','mbvup'], start:0 },
+};
+// 도구를 켜면 바뀌는 자리: [운동 종류, 원래 단계표, 도구 단계표]
+const GEAR = {
+  stepbox: { n:'스텝박스', swaps:[['legs','lunge','step']], cardio:'toetap' },
+  gymball: { n:'짐볼',     swaps:[['legs','hinge','gbleg'],['pull','abs','gbcore']], stretch:'gbstretch' },
+  medball: { n:'메디신볼', swaps:[['push','core','mbcore'],['full','core','mbcore']], cardio:'mbthruster' },
 };
 const TRACK_KEYS = Object.keys(TRACKS);
 
@@ -225,7 +260,7 @@ const DEFAULT_STATE = () => ({
   ladder:defaultLadder(),
   run:{ step:0 }, rope:{ step:0 }, stair:{ step:0 },
   week:[...DEFAULT_WEEK],
-  prefs:{ minutes:45, roller:false, stair:false },
+  prefs:{ minutes:45, roller:false, stair:false, gymball:false, medball:false, stepbox:false },
   deleted:{},            // 지운 기록 표시 (기기끼리 합칠 때 되살아나지 않게)
   settingsAt:0,
 });
@@ -431,6 +466,15 @@ function sideTimed(id, sec, phase){
                 : [{ kind:'timed', ex:id, sec, phase }];
 }
 
+// 가진 도구에 따라 그날 단계표 바꾸기
+function dayTracks(type){
+  let tr = [...(DAY_TYPES[type].tracks || [])];
+  Object.entries(GEAR).forEach(([g, G]) => { if (state.prefs[g]) G.swaps.forEach(([t, from, to]) => { if (t === type) tr = tr.map(x => x === from ? to : x); }); });
+  return tr;
+}
+function cardioList(){ const l = [...CARDIO]; Object.entries(GEAR).forEach(([g, G]) => { if (state.prefs[g] && G.cardio) l.splice(2, 0, G.cardio); }); return l; }
+function stretchList(){ const l = [...STRETCH]; if (state.prefs.gymball) l.splice(3, 0, 'gbstretch'); return l; }
+function gearTag(tracks){ const g = [...new Set(tracks.map(t => TRACKS[t].gear).filter(Boolean))].map(k => GEAR[k].n); return g.length ? `맨몸 + ${g.join('·')}` : '맨몸 · 도구 없음'; }
 // 밖 유산소가 정한 시간보다 짧으면 빠르게 걷기로 채운다 (스트레칭 앞에)
 function fillWalk(plan, minutes, when){
   const cur = plan.steps.reduce((a, st) => a + (st.sec || 0), 0);
@@ -444,12 +488,12 @@ function buildPlan(type, minutes, outMode){
   const T = DAY_TYPES[type];
   const plan = { type, minutes, steps:[], moves:[], tag:'맨몸 · 도구 없음', title:'', sub:'' };
   const warm = timedList(WARMUP.slice(0, minutes >= 45 ? 6 : 5), 40, '준비운동');
-  const stretch = STRETCH.slice(0, minutes >= 60 ? 6 : 4).flatMap(id => sideTimed(id, 30, '마무리 스트레칭'));
+  const stretch = stretchList().slice(0, minutes >= 60 ? 6 : 4).flatMap(id => sideTimed(id, 30, '마무리 스트레칭'));
   if (state.prefs.roller && type !== 'rest') stretch.push({ kind:'timed', ex:'roller', sec:60, phase:'마무리 스트레칭' });
   const cardioMin = minutes >= 60 ? 12 : minutes >= 45 ? 8 : 4;
   const cardioBlock = n => {
     const out = []; let s = 0, i = 0;
-    while (s < n*60) { out.push({ kind:'timed', ex:CARDIO[i % CARDIO.length], sec:45, phase:'땀 빼기 (소음 없는 유산소)' }); out.push({ kind:'rest', sec:15, phase:'땀 빼기 (소음 없는 유산소)' }); s += 60; i++; }
+    while (s < n*60) { const CL = cardioList(); out.push({ kind:'timed', ex:CL[i % CL.length], sec:45, phase:'땀 빼기 (소음 없는 유산소)' }); out.push({ kind:'rest', sec:15, phase:'땀 빼기 (소음 없는 유산소)' }); s += 60; i++; }
     out.pop(); return out;
   };
 
@@ -458,9 +502,9 @@ function buildPlan(type, minutes, outMode){
     const walk = Math.max(10, minutes - 12);
     plan.steps.push({ kind:'timed', ex:'march', sec:walk*60, phase:'가볍게 걷기', note:'밖에서 걸어도, 집에서 제자리 걷기도 좋아요' });
     plan.steps.push(...timedList(['catcow','worldgreat'], 45, '스트레칭'));
-    plan.steps.push(...[...STRETCH, 'childpose'].filter((v,i,a)=>a.indexOf(v)===i).flatMap(id => sideTimed(id, 40, '스트레칭')));
+    plan.steps.push(...[...stretchList(), 'childpose'].filter((v,i,a)=>a.indexOf(v)===i).flatMap(id => sideTimed(id, 40, '스트레칭')));
     if (state.prefs.roller) plan.steps.push({ kind:'timed', ex:'roller', sec:90, phase:'스트레칭' });
-    plan.moves = [{ label:`가볍게 걷기 ${walk}분`, sub:'밖이나 제자리', val:walk, unit:'분' }, { label:'온몸 스트레칭', sub:`${STRETCH.length + 3}가지 동작`, val:10, unit:'분' }];
+    plan.moves = [{ label:`가볍게 걷기 ${walk}분`, sub:'밖이나 제자리', val:walk, unit:'분' }, { label:'온몸 스트레칭', sub:`${stretchList().length + 3}가지 동작`, val:10, unit:'분' }];
   }
   else if (T.outdoor) {
     const mode = outMode || 'run';
@@ -512,30 +556,32 @@ function buildPlan(type, minutes, outMode){
       plan.tag = '집에서 · 소음 없는 유산소'; plan.title = '점프 없이 땀 빼기';
       const n = Math.max(15, minutes - 8);
       plan.steps.push(...warm, ...cardioBlock(n), ...stretch);
-      plan.moves = CARDIO.map(id => ({ label:EX_MAP[id].n, sub:'45초 하고 15초 쉬기', val:null, ex:id }));
-      plan.moves.unshift({ label:`${n}분 동안 돌아가며`, sub:'아래 6가지 동작', val:n, unit:'분', head:true });
+      plan.moves = cardioList().map(id => ({ label:EX_MAP[id].n, sub:'45초 하고 15초 쉬기', val:null, ex:id }));
+      plan.moves.unshift({ label:`${n}분 동안 돌아가며`, sub:`아래 ${cardioList().length}가지 동작`, val:n, unit:'분', head:true });
       plan.outStep = { kind:'indoor' };
     }
   }
   else if (T.circuit) {
     const rounds = minutes >= 60 ? 7 : minutes >= 45 ? 5 : 3;
-    plan.title = `${T.tracks.length}가지 동작 × ${rounds}바퀴`;
+    const CT = dayTracks(type); plan.tag = gearTag(CT);
+    plan.title = `${CT.length}가지 동작 × ${rounds}바퀴`;
     plan.steps.push(...warm);
     for (let r=1;r<=rounds;r++){
-      T.tracks.forEach((tr, i) => {
+      CT.forEach((tr, i) => {
         const { ex } = ladderEx(tr);
         plan.steps.push({ kind:'timed', ex:ex.id, sec:40, phase:`전신 서킷 · ${r}바퀴째`, track:tr, circuit:true, round:r });
-        plan.steps.push({ kind:'rest', sec: i === T.tracks.length-1 ? 60 : 20, phase:`전신 서킷 · ${r}바퀴째` });
+        plan.steps.push({ kind:'rest', sec: i === CT.length-1 ? 60 : 20, phase:`전신 서킷 · ${r}바퀴째` });
       });
     }
     plan.steps.pop();
     if (cardioMin) plan.steps.push(...cardioBlock(Math.round(cardioMin/2)));
     plan.steps.push(...stretch);
-    plan.moves = T.tracks.map(tr => { const L = ladderEx(tr); return { track:tr, ex:L.ex.id, label:L.ex.n, sub:`${TRACKS[tr].n} ${L.step+1}단계`, val:40, unit:'초', ladder:[L.step, TRACKS[tr].steps.length] }; });
+    plan.moves = CT.map(tr => { const L = ladderEx(tr); return { track:tr, ex:L.ex.id, label:L.ex.n, sub:`${TRACKS[tr].n} ${L.step+1}단계`, val:40, unit:'초', ladder:[L.step, TRACKS[tr].steps.length] }; });
     plan.rounds = rounds;
   }
   else {
-    const tracks = [...T.tracks]; if (minutes >= 60 && T.extra) tracks.push(T.extra);
+    const tracks = dayTracks(type); if (minutes >= 60 && T.extra && !tracks.includes(T.extra)) tracks.push(T.extra);
+    plan.tag = gearTag(tracks);
     const sets = minutes >= 45 ? 4 : 3;
     plan.title = `${tracks.length}가지 동작 × ${sets}세트`;
     plan.steps.push(...warm);
@@ -992,12 +1038,15 @@ function renderLadder(){
     ['하체', ['squat','lunge','hinge']],
     ['코어', ['core','abs']],
   ];
+  const gearKeys = TRACK_KEYS.filter(k => TRACKS[k].gear && state.prefs[TRACKS[k].gear]);
+  if (gearKeys.length) groups.push(['도구', gearKeys]);
   let h = '';
   groups.forEach(([g, keys]) => {
     h += `<div class="lg-title">${g}</div>`;
     keys.forEach(k => {
       const t = TRACKS[k], L = state.ladder[k], cur = EX_MAP[t.steps[L.step]];
-      h += `<div class="lcard"><div class="lc-head"><b>${t.n}</b><span>${t.part}</span><em>${L.step+1}/${t.steps.length}단계</em></div>
+      const swapNote = t.gear ? GEAR[t.gear].swaps.map(([ty, from]) => `${DAY_TYPES[ty].short} 날 ${TRACKS[from].n} 대신`).join(', ') : '';
+      h += `<div class="lcard"><div class="lc-head"><b>${t.n}</b><span>${t.part}${swapNote ? ` · ${swapNote}` : ''}</span><em>${L.step+1}/${t.steps.length}단계</em></div>
         <ol class="lsteps">${t.steps.map((id, i) => { const e = EX_MAP[id]; const st = i < L.step ? 'past' : i === L.step ? 'cur' : 'next';
           return `<li class="${st}" data-ex="${id}"><i>${i < L.step ? '✓' : i+1}</i><span>${esc(e.n)}</span>${i === L.step ? `<small>지금 ${L.reps}${e.unit === 'sec' ? '초' : '회'} → ${e.top}${e.unit === 'sec' ? '초' : '회'} 되면 다음 단계</small>` : ''}</li>`; }).join('')}</ol></div>`;
     });
@@ -1043,6 +1092,7 @@ function renderMe(){
   $('prefMin').querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { state.prefs.minutes = +b.dataset.pm; ui.minutes = null; save({settings:true}); renderAll(); });
   $('prefRoller').checked = !!state.prefs.roller;
   $('prefStair').checked = !!state.prefs.stair;
+  ['gymball','medball','stepbox'].forEach(g => { $('pref_' + g).checked = !!state.prefs[g]; });
 }
 function initMe(){
   $('btnSaveProfile').onclick = () => {
@@ -1052,6 +1102,7 @@ function initMe(){
   };
   $('prefRoller').onchange = () => { state.prefs.roller = $('prefRoller').checked; save({settings:true}); renderToday(); };
   $('prefStair').onchange = () => { state.prefs.stair = $('prefStair').checked; save({settings:true}); renderAll(); };
+  ['gymball','medball','stepbox'].forEach(g => { $('pref_' + g).onchange = () => { state.prefs[g] = $('pref_' + g).checked; ui.swap = {}; save({settings:true}); renderAll(); toast(`${GEAR[g].n} ${state.prefs[g] ? '동작을 넣었어요' : '동작을 뺐어요'}`); }; });
   $('btnBackup').onclick = () => download(`홈트기록_${today()}.json`, JSON.stringify(state, null, 1), 'application/json');
   $('btnCsv').onclick = () => {
     const rows = [['날짜','종류','시간(분)','느낌','내용']];
