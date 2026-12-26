@@ -172,7 +172,7 @@ const DAY_TYPES = {
   legs: { n:'다리 + 엉덩이', short:'다리',   desc:'허벅지·엉덩이·복부', tracks:['squat','hinge','lunge','abs'], extra:'core' },
   pull: { n:'등 + 자세',     short:'등',     desc:'등·굽은 자세·코어', tracks:['row','back','core','abs'], extra:'hinge' },
   full: { n:'전신 서킷',     short:'전신',   desc:'근력 + 땀 빼기',     tracks:['squat','push','hinge','row','core'], circuit:true },
-  out:  { n:'밖에서 유산소', short:'밖',     desc:'러닝 또는 줄넘기',   outdoor:true },
+  out:  { n:'유산소',        short:'유산소', desc:'러닝·줄넘기·천국의 계단', outdoor:true },
   rest: { n:'회복',          short:'회복',   desc:'걷기 + 스트레칭',    recovery:true },
 };
 // 요일(0=일) → 운동 종류 기본값
@@ -260,7 +260,7 @@ const DEFAULT_STATE = () => ({
   ladder:defaultLadder(),
   run:{ step:0 }, rope:{ step:0 }, stair:{ step:0 },
   week:[...DEFAULT_WEEK],
-  prefs:{ minutes:45, roller:false, stair:false, gymball:false, medball:false, stepbox:false },
+  prefs:{ minutes:45, roller:true, stair:true, gymball:true, medball:true, stepbox:true },
   deleted:{},            // 지운 기록 표시 (기기끼리 합칠 때 되살아나지 않게)
   settingsAt:0,
 });
@@ -551,7 +551,9 @@ function buildPlan(type, minutes, outMode){
       plan.steps.push(...['quadst','hamst','calfst'].flatMap(id => sideTimed(id, 30, '마무리 스트레칭')));
       plan.moves = [{ label:'준비운동', sub:'걷기·관절 풀기', val:3, unit:'분' }, { label:R.n, sub:`천국의 계단 ${state.stair.step+1}단계`, val:R.min, unit:'분', ladder:[state.stair.step, STAIR_STEPS.length] }, { label:'스트레칭', sub:'마무리', val:3, unit:'분' }];
       plan.outStep = { kind:'stair', step:state.stair.step };
-      fillWalk(plan, minutes, '천국의 계단 끝나고');
+      { const cur = plan.steps.reduce((a, st) => a + (st.sec || 0), 0), gap = Math.floor((minutes*60 - cur) / 60);
+        if (gap >= 5) { const at = plan.steps.findIndex(st => st.phase === '마무리 스트레칭'); plan.steps.splice(at, 0, ...cardioBlock(gap));
+          plan.moves.splice(plan.moves.length-1, 0, { label:`맨몸 유산소 ${gap}분`, sub:'점프 없이 · 시간 채우기', val:gap, unit:'분' }); } }
     } else {
       plan.tag = '집에서 · 소음 없는 유산소'; plan.title = '점프 없이 땀 빼기';
       const n = Math.max(15, minutes - 8);
@@ -610,7 +612,7 @@ function autoOutMode(){
   if (!last) return modes[0];
   return modes[(modes.indexOf(last.out.kind) + 1) % modes.length];
 }
-function currentOutMode(){ if (ui.rain) return 'indoor'; return (ui.outMode && outModes().includes(ui.outMode)) ? ui.outMode : autoOutMode(); }
+function currentOutMode(){ if (ui.rain) return (ui.rainPick === 'stair' || (!ui.rainPick && state.prefs.stair)) && state.prefs.stair ? 'stair' : 'indoor'; return (ui.outMode && outModes().includes(ui.outMode)) ? ui.outMode : autoOutMode(); }
 function currentPlan(){ return buildPlan(todayType(), ui.minutes || state.prefs.minutes, currentOutMode()); }
 
 // ===== 통계 =====
@@ -663,8 +665,9 @@ function renderToday(){
     const mode = plan.mode;
     const labels = { run:'🏃 러닝', rope:'➰ 줄넘기', stair:'🪜 천국의 계단' };
     if (!ui.rain) h += `<div class="seg" role="group" aria-label="오늘 할 운동">${outModes().map(k => `<button class="${k === mode ? 'on' : ''}" data-mode="${k}">${labels[k]}</button>`).join('')}</div>`;
+    else if (state.prefs.stair) h += `<div class="seg" role="group" aria-label="집에서 할 운동">${[['stair','🪜 천국의 계단'],['indoor','🏠 맨몸 유산소']].map(([k,l]) => `<button class="${k === mode ? 'on' : ''}" data-rain="${k}">${l}</button>`).join('')}</div>`;
     h += `<button class="rain ${ui.rain ? 'on' : ''}" id="btnRain" aria-pressed="${!!ui.rain}">${ui.rain ? '☔ 오늘은 집에서 해요 · 다시 밖으로' : '☔ 비·눈 와요 (집에서 하기)'}</button>`;
-    if (ui.rain) h += `<div class="hint">점프 없이 아래층 소음 걱정 없는 동작만 나와요</div>`;
+    if (ui.rain && mode === 'indoor') h += `<div class="hint">점프 없이 아래층 소음 걱정 없는 동작만 나와요</div>`;
   }
   h += `<div class="moves">` + plan.moves.map((m, i) => {
     const lad = m.ladder ? `<div class="ladder">${Array.from({length:m.ladder[1]}, (_, j) => `<u class="${j <= m.ladder[0] ? 'on' : ''}"></u>`).join('')}</div>` : '';
@@ -678,6 +681,7 @@ function renderToday(){
   $('todayCard').innerHTML = h;
   $('todayCard').querySelectorAll('[data-min]').forEach(b => b.onclick = () => { ui.minutes = +b.dataset.min; renderToday(); });
   $('todayCard').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { ui.outMode = b.dataset.mode; renderToday(); });
+  $('todayCard').querySelectorAll('[data-rain]').forEach(b => b.onclick = () => { ui.rainPick = b.dataset.rain; renderToday(); });
   if ($('btnRain')) $('btnRain').onclick = () => { ui.rain = !ui.rain; renderToday(); };
   $('todayCard').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openEx(b.dataset.ex));
   $('btnStart').onclick = () => startPlayer(plan);
@@ -1051,9 +1055,9 @@ function renderLadder(){
           return `<li class="${st}" data-ex="${id}"><i>${i < L.step ? '✓' : i+1}</i><span>${esc(e.n)}</span>${i === L.step ? `<small>지금 ${L.reps}${e.unit === 'sec' ? '초' : '회'} → ${e.top}${e.unit === 'sec' ? '초' : '회'} 되면 다음 단계</small>` : ''}</li>`; }).join('')}</ol></div>`;
     });
   });
-  h += `<div class="lg-title">밖에서 유산소</div>`;
+  h += `<div class="lg-title">유산소</div>`;
   const outs = [['러닝', RUN_STEPS, state.run.step, 'run', '밖에서'], ['줄넘기', ROPE_STEPS, state.rope.step, 'rope', '밖에서 (집 안은 소음)']];
-  if (state.prefs.stair) outs.push(['천국의 계단', STAIR_STEPS, state.stair.step, 'stair', '헬스장·시설']);
+  if (state.prefs.stair) outs.push(['천국의 계단', STAIR_STEPS, state.stair.step, 'stair', '집에서 · 비 오는 날에도']);
   outs.forEach(([n, arr, cur, key, where]) => {
     h += `<div class="lcard"><div class="lc-head"><b>${n}</b><span>${where}</span><em>${cur+1}/${arr.length}단계</em></div>
       <ol class="lsteps">${arr.map((r, i) => `<li class="${i < cur ? 'past' : i === cur ? 'cur' : 'next'}" data-out="${key}:${i}"><i>${i < cur ? '✓' : i+1}</i><span>${r.n}</span>${i === cur ? '<small>끝까지 하고 "힘들었어요"가 아니면 다음 단계</small>' : ''}</li>`).join('')}</ol></div>`;
