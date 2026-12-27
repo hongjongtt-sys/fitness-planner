@@ -136,7 +136,7 @@ canvas{width:100%;display:block}
 .sess-top .muted{flex:1;font-size:14px}
 .sess-det{color:var(--mute);font-size:13px;margin-top:2px}
 .pill{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--line2)}
-.pill.t-push,.pill.t-legs,.pill.t-pull,.pill.t-full{background:var(--lime);color:var(--lime-ink)}
+.pill.t-push,.pill.t-legs,.pill.t-pull,.pill.t-full,.pill.t-military{background:var(--lime);color:var(--lime-ink)}
 .pill.t-out{background:var(--orange);color:#111}
 
 /* 단계표 */

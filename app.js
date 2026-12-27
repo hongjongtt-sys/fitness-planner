@@ -74,6 +74,12 @@ const EX = [
   E('squatknee','스쿼트 + 무릎 올리기','sec',40,40,0,false,'squat',['스쿼트로 앉았다 일어나요','일어나며 한 무릎을 들어요','좌우 번갈아'],'무릎 들 때 몸이 기울지 않게','스쿼트 니업'),
   E('boxing','섀도 복싱','sec',40,40,0,false,'stand',['한 발 앞, 주먹은 얼굴 앞','잽·스트레이트를 빠르게','발은 가볍게 리듬'],'팔을 끝까지 쭉 펴서 털지 않기','섀도복싱 홈트'),
   E('noburpee','점프 없는 버피','sec',40,40,0,false,'plank',['앉아서 손을 짚고 한 발씩 뒤로','플랭크 자세에서 한 발씩 앞으로','일어나 팔을 위로'],'발을 던지지 말고 걸어서','점프 없는 버피'),
+  // --- 밀리터리(군대식 PT, 점프 없는 버전) ---
+  E('eightcount','8카운트 바디빌더','sec',45,45,0,false,'plank',['1 쪼그려 앉아 손 짚기 · 2 한 발씩 뒤로 플랭크','3·4 푸시업 한 번 · 5·6 다리 한 발씩 벌렸다 모으기','7 한 발씩 앞으로 · 8 일어서기'],'발을 던지지 말고 한 발씩 디뎌요(소음)','8 count bodybuilder no jump'),
+  E('flutter','플러터 킥','sec',30,30,0,false,'supine',['누워서 손은 엉덩이 아래, 허리는 바닥에','두 다리를 살짝 들어요','수영하듯 위아래로 번갈아 차요'],'허리가 뜨면 다리를 더 높이 들어요','플러터 킥'),
+  E('situp','윗몸일으키기','sec',40,40,0,false,'seated',['누워 무릎을 세우고 팔은 가슴 앞에 X','배 힘으로 상체를 끝까지 일으켜요','천천히 내려가요'],'목을 당기지 말고 배로','군대 윗몸일으키기 자세'),
+  E('bearcrawl','제자리 베어 크롤','sec',30,30,0,false,'kneeplank',['네발 자세에서 무릎을 바닥에서 살짝 띄워요','반대 손발을 번갈아 살짝 들었다 놓아요','등은 평평하게'],'엉덩이가 높이 솟지 않게','베어 크롤 제자리'),
+  E('plankstep','플랭크 다리 벌리기','sec',30,30,0,false,'plank',['손바닥 플랭크 자세','한 발씩 옆으로 벌렸다 모아요','점프 없는 플랭크 잭'],'골반이 흔들리지 않게','플랭크 잭 스텝'),
   // --- 준비운동 ---
   E('armcircle','팔 돌리기','sec',40,40,0,false,'stand',['팔을 옆으로 뻗어요','작은 원에서 큰 원으로','중간에 방향 바꾸기'],'어깨를 으쓱하지 않기','팔 돌리기 워밍업'),
   E('hipcircle','골반 돌리기','sec',40,40,0,false,'stand',['손은 허리, 발은 어깨너비','골반으로 큰 원 그리기','중간에 방향 바꾸기'],'상체는 가만히','골반 돌리기 스트레칭'),
@@ -171,12 +177,15 @@ const DAY_TYPES = {
   push: { n:'밀기 + 코어',   short:'밀기',   desc:'가슴·어깨·팔 뒤쪽',  tracks:['push','shoulder','dip','core'], extra:'abs' },
   legs: { n:'다리 + 엉덩이', short:'다리',   desc:'허벅지·엉덩이·복부', tracks:['squat','hinge','lunge','abs'], extra:'core' },
   pull: { n:'등 + 자세',     short:'등',     desc:'등·굽은 자세·코어', tracks:['row','back','core','abs'], extra:'hinge' },
+  military: { n:'밀리터리 서킷', short:'밀리터리', desc:'군대식 PT · 점프 없이', military:true },
   full: { n:'전신 서킷',     short:'전신',   desc:'근력 + 땀 빼기',     tracks:['squat','push','hinge','row','core'], circuit:true },
   out:  { n:'유산소',        short:'유산소', desc:'러닝·줄넘기·천국의 계단', outdoor:true },
   rest: { n:'회복',          short:'회복',   desc:'걷기 + 스트레칭',    recovery:true },
 };
 // 요일(0=일) → 운동 종류 기본값
-const DEFAULT_WEEK = ['rest','push','legs','out','pull','full','out'];
+const DEFAULT_WEEK = ['rest','push','legs','out','pull','military','out'];
+// 밀리터리 서킷: 이 순서로 바퀴를 돈다 (track이 있으면 그 단계표의 지금 동작)
+const MILITARY = [{ ex:'eightcount' }, { track:'push' }, { ex:'flutter' }, { track:'squat' }, { ex:'situp' }, { ex:'bearcrawl' }, { ex:'plankstep' }];
 const WARMUP = ['march','armcircle','hipcircle','catcow','goodmorning','worldgreat'];
 const STRETCH = ['quadst','hamst','chestst','figure4','calfst','childpose'];
 const CARDIO = ['highknee','stepjack','skater','squatknee','boxing','noburpee'];
@@ -280,6 +289,8 @@ function normalize(s){
   o.rope = { step:Math.min(ROPE_STEPS.length-1, +(o.rope?.step)||0) };
   o.stair = { step:Math.min(STAIR_STEPS.length-1, +(o.stair?.step)||0) };
   if (!Array.isArray(o.week) || o.week.length !== 7) o.week = [...DEFAULT_WEEK];
+  // 2026-12-27 밀리터리 서킷 추가: 금요일 전신 서킷을 한 번만 밀리터리로 바꿈 (내 정보에서 되돌릴 수 있음)
+  if (!o.milAdded) { if (o.week[5] === 'full') o.week = o.week.map((t, i) => i === 5 ? 'military' : t); o.milAdded = true; }
   if (!Array.isArray(o.weightLog)) o.weightLog = [];
   if (!Array.isArray(o.sessions)) o.sessions = [];
   o.completedDays = o.completedDays || {};
@@ -562,6 +573,23 @@ function buildPlan(type, minutes, outMode){
       plan.moves.unshift({ label:`${n}분 동안 돌아가며`, sub:`아래 ${cardioList().length}가지 동작`, val:n, unit:'분', head:true });
       plan.outStep = { kind:'indoor' };
     }
+  }
+  else if (T.military) {
+    const rounds = minutes >= 60 ? 6 : minutes >= 45 ? 4 : 3;
+    const list = MILITARY.map(m => m.track ? { track:m.track, ex:ladderEx(m.track).ex.id } : { ex:m.ex });
+    plan.tag = '맨몸 · 군대식 PT'; plan.title = `${list.length}가지 동작 × ${rounds}바퀴`;
+    plan.steps.push(...warm);
+    for (let r=1;r<=rounds;r++){
+      list.forEach((m, i) => {
+        plan.steps.push({ kind:'timed', ex:m.ex, sec:45, phase:`밀리터리 서킷 · ${r}/${rounds}바퀴`, track:m.track, circuit:true, round:r });
+        plan.steps.push({ kind:'rest', sec: i === list.length-1 ? 60 : 15, phase:`밀리터리 서킷 · ${r}/${rounds}바퀴` });
+      });
+    }
+    plan.steps.pop();
+    plan.steps.push(...stretch);
+    plan.moves = list.map(m => { const e = EX_MAP[m.ex]; const L = m.track ? state.ladder[m.track] : null;
+      return { ex:m.ex, track:m.track, label:e.n, sub:m.track ? `${TRACKS[m.track].n} ${L.step+1}단계` : '군대식 PT', val:45, unit:'초', ladder:m.track ? [L.step, TRACKS[m.track].steps.length] : null }; });
+    plan.rounds = rounds;
   }
   else if (T.circuit) {
     const rounds = minutes >= 60 ? 7 : minutes >= 45 ? 5 : 3;
@@ -861,7 +889,7 @@ function renderPlayer(){
     } else {
       center = top + `<div class="p-clock" id="pClock">${fmtClock(P.remain)}</div>${s.note ? `<div class="hint center">${esc(s.note)}</div>` : ''}
         ${s.kind === 'hold' ? `<div class="sets">${Array.from({length:s.sets}, (_, j) => `<i class="${j+1 < s.set ? 'on' : j+1 === s.set ? 'now' : ''}">${j+1}</i>`).join('')}</div>` : ''}
-        ${s.circuit ? `<div class="hint center">40초 동안 편한 속도로 반복</div>` : ''}`;
+        ${s.circuit ? `<div class="hint center">${s.sec}초 동안 쉬지 말고 반복</div>` : ''}`;
       main = `<button class="p-main ${P.paused ? '' : 'ghost'}" id="pPause">${P.paused ? '계속하기' : '잠깐 멈춤'}</button>`;
       subs = s.kind === 'hold' ? `<button id="pHard">너무 힘들어요</button><button id="pStopHold">여기까지 했어요</button><button id="pSkip">건너뛰기</button>`
                                : `<button id="pPrev">이전</button><button id="pSkip">건너뛰기</button>`;
@@ -912,7 +940,7 @@ function saveSession(feel){
   const changes = [];
   const items = Object.values(P.results);
   // 근력 단계 조정 (서킷은 조정하지 않음)
-  if (!DAY_TYPES[plan.type].circuit) items.forEach(r => {
+  if (!DAY_TYPES[plan.type].circuit && !DAY_TYPES[plan.type].military) items.forEach(r => {
     const L = state.ladder[r.track], t = TRACKS[r.track];
     const ex = EX_MAP[t.steps[L.step]];
     if (r.ex !== ex.id && !P.hard[r.track]) return;          // 다른 단계로 바꿔서 한 날은 그대로
